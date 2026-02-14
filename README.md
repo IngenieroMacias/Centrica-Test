@@ -1,4 +1,4 @@
-# 🧪 TestLab - Prueba Técnica Frontend Engineer
+# 🧪 Centrica - Prueba Técnica Frontend Engineer
 
 [![Angular](https://img.shields.io/badge/Angular-21.1.3-red.svg?logo=angular)](https://angular.dev/)
 [![RxJS](https://img.shields.io/badge/RxJS-7.8.0-blue.svg?logo=reactivex)](https://rxjs.dev/)
@@ -8,8 +8,6 @@
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > **Arquitectura limpia con patrón Facade + Signals**: Lógica compleja encapsulada en servicios, componentes 100% presentacionales.
-
----
 
 ## 📋 Tabla de Contenidos
 
@@ -26,15 +24,12 @@
 - [📊 Beneficios Arquitectónicos](#-beneficios-arquitectónicos)
 - [💬 Testimonio del Autor](#-testimonio-del-autor)
 
----
 
 ## 👨‍💻 Autor
 
 **Edward Macias Gil**  
-Senior Angular Developer | Especialista en arquitecturas reactivas y código mantenible  
+Senior Angular Developer   
 📍 Medellín, Colombia 
-
----
 
 ## 📋 Descripción del Proyecto
 
@@ -57,20 +52,21 @@ Prueba técnica profesional en Angular que demuestra dominio avanzado en múltip
 Esta arquitectura sigue el principio fundamental de separación de responsabilidades: los componentes se encargan exclusivamente de la presentación visual, mientras que toda la lógica de negocio reside en servicios facade.
 
 
-# En caso de Error: "peer dependencies conflict"
-# SOLUCIÓN: Siempre usar --legacy-peer-deps con Angular 21
+## 🚀 Instalación y Uso
+
+### Requisitos Previos
+- Node.js (v18+)
+- npm (v9+)
+- Angular CLI (v17+)
+
+### Instalación
+
+```bash
+# Clonar el repositorio
+git clone https://github.com/tu-usuario/testlab.git
+
+# Navegar al directorio del proyecto
+cd testlab
+
+# Instalar dependencias
 npm install --legacy-peer-deps
-
-# En caso de Error:  "Cannot find module '@angular/core'"
-# SOLUCIÓN: Reinstalar node_modules
-rm -rf node_modules package-lock.json
-npm install --legacy-peer-deps
-
-# En caso de Error:  "Vitest not found"
-# SOLUCIÓN: Instalar dev dependencies
-npm install --legacy-peer-deps --include=dev
-
-# En caso de Error: "Port 4200 already in use"
-# SOLUCIÓN: Usar puerto diferente
-ng serve --port 4201
-
