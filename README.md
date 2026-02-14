@@ -32,14 +32,13 @@
 
 **Edward Macias Gil**  
 Senior Angular Developer | Especialista en arquitecturas reactivas y código mantenible  
-📍 Medellín, Colombia | 🌐 Remoto global  
-🔗 [Portfolio](https://www.codeliteacademi.com)
+📍 Medellín, Colombia 
 
 ---
 
 ## 📋 Descripción del Proyecto
 
-TestLab es una prueba técnica profesional que demuestra dominio avanzado en múltiples áreas del desarrollo frontend moderno:
+Prueba técnica profesional en Angular que demuestra dominio avanzado en múltiples áreas del desarrollo frontend moderno:
 
 - ✨ **Patrón Facade con Signals**: Abstracción de lógica compleja en servicios, dejando componentes puros para representación visual
 - 🧠 **Programación Reactiva**: RxJS avanzado con patrones de optimización (debounce, switchMap, distinctUntilChanged)
