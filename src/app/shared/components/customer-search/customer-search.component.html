@@ -1,0 +1,118 @@
+<div class="search-card">
+  <div class="card-header">
+    <h2 class="card-title">
+      <span class="material-symbols-outlined">search</span>
+      Search Customers
+    </h2>
+  </div>
+
+  <div class="card-body">
+    <div class="search-container">
+      <div class="search-box">
+        <div class="input-wrapper">
+          <span class="material-symbols-outlined search-icon">search</span>
+
+          <input
+            #searchInput
+            type="text"
+            name="searchTerm"
+            [(ngModel)]="searchTerm"
+            (ngModelChange)="onSearchChange()"
+            placeholder="Search..."
+            class="search-input"
+            [class.loading]="loading"
+            [class.has-value]="searchTerm.length > 0"
+            [class.has-selection]="!!selectedCustomer"
+            autocomplete="off"
+          />
+
+          @if (searchTerm.length > 0) {
+            <button class="clear-button" (click)="clearSearch()" aria-label="Limpiar búsqueda">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          }
+
+          @if (loading) {
+            <div class="loading-indicator">
+              <div class="spinner"></div>
+              <span>Searching...</span>
+            </div>
+          }
+        </div>
+
+        @if (isSearching && !loading && searchTerm.length < 3 && searchTerm.length > 0) {
+          <div class="typing-indicator">
+            <span class="material-symbols-outlined">edit</span>
+            <span>Writing...</span>
+          </div>
+        }
+      </div>
+
+      <div class="results-container">
+        @if (showMinCharactersMessage) {
+          <div class="info-message animate-in">
+            <span class="material-symbols-outlined">info</span>
+            Enter at least 3 characters to search
+          </div>
+        }
+
+        @if (showNoResults) {
+          <div class="no-results animate-in">
+            <span class="material-symbols-outlined">search_off</span>
+            <div class="no-results-text">
+              <p>No customers were found for  "{{ searchTerm }}"</p>
+              <span class="hint">Try other terms</span>
+            </div>
+          </div>
+        }
+
+        @if (showResults) {
+          <div class="results-header">
+            <span class="results-count">
+              <span class="material-symbols-outlined">people</span>
+              {{ customers.length }}
+              {{ customers.length === 1 ? 'customer found' : 'customers found' }}
+            </span>
+          </div>
+
+          <ul class="customers-list">
+            @for (customer of customers; track customer.id) {
+              <li
+                class="customer-item animate-in"
+                (click)="selectCustomer(customer)"
+                [class.selected]="selectedCustomer?.id === customer.id"
+              >
+                <div class="customer-avatar">
+                  <img
+                    [src]="customer.photo"
+                    [alt]="customer.name"
+                    class="avatar-img"
+                    loading="lazy"
+                    (error)="customer.photo = 'assets/images/avatar.jpg'"
+                  />
+                </div>
+
+                <div class="customer-info">
+                  <div class="customer-header">
+                    <h3>{{ customer.name }}</h3>
+                  </div>
+
+                  <div class="customer-details">
+                    <p class="customer-email">
+                      <span class="material-symbols-outlined">mail</span>
+                      {{ customer.email }}
+                    </p>
+                    <p class="customer-company">
+                      <span class="material-symbols-outlined">apartment</span>
+                      {{ customer.company }}
+                    </p>
+                  </div>
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  </div>
+</div>

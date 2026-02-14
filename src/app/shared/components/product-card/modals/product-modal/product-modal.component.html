@@ -1,0 +1,103 @@
+<div class="product-modal">
+  <div class="modal-header">
+    <h2 mat-dialog-title>{{ product.name }}</h2>
+    <button mat-icon-button (click)="onClose()" class="close-button" matTooltip="Close">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content class="modal-content">
+    <div class="product-gallery">
+      <div class="main-image-container">
+        <img
+          [src]="selectedImage || product.imageUrl"
+          [alt]="product.name"
+          class="main-image"
+          (error)="onImageError($event)"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="thumbnail-container" *ngIf="getAllImages().length > 1">
+        <div
+          class="thumbnail"
+          *ngFor="let image of getAllImages(); trackBy: trackByImage; let i = index"
+          (click)="selectImage(image)"
+          [class.active]="isSelectedImage(image)"
+          matTooltip="View image {{ i + 1 }}"
+        >
+          <img [src]="image" [alt]="product.name + ' ' + (i + 1)" loading="lazy" />
+        </div>
+      </div>
+    </div>
+
+    <div class="product-details">
+      <div class="product-rating">
+        <mat-icon
+          *ngFor="let star of range; trackBy: trackByStar"
+          [class.active]="star <= product.rating"
+          [matTooltip]="'Punctuation: ' + product.rating + '/5'"
+        >
+          {{ star <= product.rating ? 'star' : 'star_border' }}
+        </mat-icon>
+        <span class="rating-value">{{ product.rating }} / 5</span>
+        <span class="rating-count" *ngIf="product.reviewCount"
+          >({{ product.reviewCount }} reviews)</span
+        >
+      </div>
+
+      <div class="product-price-section">
+        <div class="price-container">
+          <span class="current-price">${{ product.price  }}</span>
+       
+        </div>
+        <div
+          class="stock-info"
+          *ngIf="product.stock !== undefined"
+          [class.low-stock]="product.stock < 10"
+        >
+          <mat-icon>{{ product.stock > 0 ? 'inventory_2' : 'inventory' }}</mat-icon>
+          <span>{{ product.stock > 0 ? product.stock + ' Available' : 'Exhausted' }}</span>
+        </div>
+      </div>
+
+      <div class="product-description-full">
+        <h3>Description</h3>
+        <p>{{ product.description }}</p>
+      </div>
+
+      <div class="product-features" *ngIf="product.features?.length">
+        <h3>Characteristics</h3>
+        <ul>
+          <li *ngFor="let feature of product.features; trackBy: trackByFeature">
+            <mat-icon>check_circle</mat-icon>
+            {{ feature }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="product-specs" *ngIf="product.specs">
+        <h3>Specs</h3>
+        <ul class="specs-list">
+          <li class="spec-item" *ngFor="let spec of product.specs; trackBy: trackBySpec">
+            <span class="spec-value">{{ spec }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="onAddToCart()"
+      class="add-to-cart-btn"
+      [disabled]="product.stock === 0"
+      matTooltip="{{ product.stock === 0 ? 'Out of stock' : 'Add to cart' }}"
+    >
+      <mat-icon>add_shopping_cart</mat-icon>
+      {{ product.stock === 0 ? 'Exhausted' : 'Add to Cart' }}
+    </button>
+  </mat-dialog-actions>
+</div>

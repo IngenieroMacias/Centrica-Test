@@ -1,0 +1,80 @@
+<ng-container *ngIf="type === 'text'">
+  <div 
+    *ngFor="let item of items" 
+    class="skeleton-text skeleton"
+    [ngClass]="skeletonClasses"
+    [ngStyle]="skeletonStyles"
+    [class.skeleton-sm]="size === 'sm'"
+    [class.skeleton-md]="size === 'md'"
+    [class.skeleton-lg]="size === 'lg'"
+    [class.skeleton-xl]="size === 'xl'"
+  ></div>
+</ng-container>
+
+<ng-container *ngIf="type === 'circle'">
+  <div 
+    *ngFor="let item of items" 
+    class="skeleton-circle skeleton"
+    [ngClass]="skeletonClasses"
+    [ngStyle]="skeletonStyles"
+    [class.skeleton-sm]="size === 'sm'"
+    [class.skeleton-md]="size === 'md'"
+    [class.skeleton-lg]="size === 'lg'"
+  ></div>
+</ng-container>
+
+<ng-container *ngIf="type === 'image' || type === 'rect'">
+  <div 
+    *ngFor="let item of items" 
+    class="skeleton-rect skeleton"
+    [ngClass]="skeletonClasses"
+    [ngStyle]="skeletonStyles"
+    [class.skeleton-rounded]="shape === 'rounded'"
+  ></div>
+</ng-container>
+
+<ng-container *ngIf="type === 'button'">
+  <div 
+    *ngFor="let item of items" 
+    class="skeleton-btn skeleton"
+    [ngClass]="skeletonClasses"
+    [ngStyle]="skeletonStyles"
+    [class.skeleton-sm]="size === 'sm'"
+    [class.skeleton-md]="size === 'md'"
+    [class.skeleton-lg]="size === 'lg'"
+    [class.skeleton-xs]="size === 'xs'"
+  ></div>
+</ng-container>
+
+<ng-container *ngIf="type === 'card' || type === 'product'">
+  <div 
+    *ngFor="let item of items" 
+    class="skeleton-card"
+    [ngClass]="{'skeleton-animated': animated}"
+  >
+    <div class="skeleton-card-image skeleton-rect-lg skeleton"></div>
+    <div class="skeleton-card-body">
+      <div class="skeleton-text-md skeleton"></div>
+      <div class="skeleton-text-sm skeleton"></div>
+      <div class="skeleton-text-xs skeleton"></div>
+      <div class="skeleton-btn-sm skeleton"></div>
+    </div>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="type === 'cart'">
+  <div 
+    *ngFor="let item of items" 
+    class="skeleton-cart-item"
+    [ngClass]="{'skeleton-animated': animated}"
+  >
+    <div class="skeleton-cart-image skeleton-circle-md skeleton"></div>
+    <div class="skeleton-cart-info">
+      <div class="skeleton-text-md skeleton"></div>
+      <div class="skeleton-text-sm skeleton"></div>
+    </div>
+    <div class="skeleton-cart-actions">
+      <div class="skeleton-circle-sm skeleton"></div>
+    </div>
+  </div>
+</ng-container>

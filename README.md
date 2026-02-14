@@ -1,59 +1,77 @@
-# TestLab
+# 🧪 TestLab - Prueba Técnica Frontend Engineer
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.3.
+[![Angular](https://img.shields.io/badge/Angular-21.1.3-red.svg?logo=angular)](https://angular.dev/)
+[![RxJS](https://img.shields.io/badge/RxJS-7.8.0-blue.svg?logo=reactivex)](https://rxjs.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9.2-blue.svg?logo=typescript)](https://www.typescriptlang.org/)
+[![Angular Material](https://img.shields.io/badge/Angular_Material-21.1.4-orange.svg?logo=angular)](https://material.angular.io/)
+[![Vitest](https://img.shields.io/badge/Vitest-4.0.8-green.svg?logo=vite)](https://vitest.dev/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## Development server
+> **Arquitectura limpia con patrón Facade + Signals**: Lógica compleja encapsulada en servicios, componentes 100% presentacionales.
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## 📋 Tabla de Contenidos
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- [👨‍💻 Autor](#-autor)
+- [📋 Descripción del Proyecto](#-descripción-del-proyecto)
+- [🏗️ Arquitectura Destacada](#️-arquitectura-destacada-facade--signals)
+- [🎨 Metodología BEM](#-metodología-bem-block-element-modifier)
+- [🧼 Clean Code Principles](#-clean-code-principles)
+- [🔧 Pipes Personalizados](#-pipes-personalizados)
+- [📦 Dependencias del Proyecto](#-dependencias-del-proyecto)
+- [🚀 Instalación y Uso](#-instalación-y-uso)
+- [🎯 Ejercicios Implementados](#-ejercicios-implementados)
+- [📁 Estructura del Proyecto](#-estructura-del-proyecto)
+- [📊 Beneficios Arquitectónicos](#-beneficios-arquitectónicos)
+- [💬 Testimonio del Autor](#-testimonio-del-autor)
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 👨‍💻 Autor
 
-```bash
-ng generate component component-name
-```
+**Edward Macias Gil**  
+Senior Angular Developer | Especialista en arquitecturas reactivas y código mantenible  
+📍 Medellín, Colombia | 🌐 Remoto global  
+🔗 [Portfolio](https://www.codeliteacademi.com)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## 📋 Descripción del Proyecto
 
-## Building
+TestLab es una prueba técnica profesional que demuestra dominio avanzado en múltiples áreas del desarrollo frontend moderno:
 
-To build the project run:
+- ✨ **Patrón Facade con Signals**: Abstracción de lógica compleja en servicios, dejando componentes puros para representación visual
+- 🧠 **Programación Reactiva**: RxJS avanzado con patrones de optimización (debounce, switchMap, distinctUntilChanged)
+- ⚡ **Angular Signals (v17+)**: Gestión de estado moderna sin necesidad de NgRx
+- 🎨 **UI/UX Profesional**: Angular Material + SweetAlert2 para experiencias de usuario premium
+- 🧪 **Testing Moderno**: Vitest para tests rápidos y confiables
+- 📐 **Clean Code**: Principios SOLID, DRY, KISS aplicados consistentemente
+- 🎯 **Metodología BEM**: CSS organizado, mantenible y sin conflictos
+- 🔧 **Pipes Personalizados**: Transformaciones reutilizables para formateo de datos
 
-```bash
-ng build
-```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 🏗️ Arquitectura Destacada: Facade + Signals
 
-## Running unit tests
+### Principio de Separación de Concerns
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Esta arquitectura sigue el principio fundamental de separación de responsabilidades: los componentes se encargan exclusivamente de la presentación visual, mientras que toda la lógica de negocio reside en servicios facade.
 
-```bash
-ng test
-```
 
-## Running end-to-end tests
+# En caso de Error: "peer dependencies conflict"
+# SOLUCIÓN: Siempre usar --legacy-peer-deps con Angular 21
+npm install --legacy-peer-deps
 
-For end-to-end (e2e) testing, run:
+# En caso de Error:  "Cannot find module '@angular/core'"
+# SOLUCIÓN: Reinstalar node_modules
+rm -rf node_modules package-lock.json
+npm install --legacy-peer-deps
 
-```bash
-ng e2e
-```
+# En caso de Error:  "Vitest not found"
+# SOLUCIÓN: Instalar dev dependencies
+npm install --legacy-peer-deps --include=dev
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+# En caso de Error: "Port 4200 already in use"
+# SOLUCIÓN: Usar puerto diferente
+ng serve --port 4201
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

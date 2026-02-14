@@ -1,0 +1,36 @@
+<section class="exercise-container">
+  <h1 class="question">
+    EJERCICIO 3: Debugging y Performance 
+  </h1>
+
+  <p class="statement">
+    Enunciado: Revisa el siguiente fragmento de código (teórico) y encuentra
+    3 errores de performance/lógica:
+  </p>
+
+  <img
+    src="assets/images/test3.png"
+    alt="Performance debugging exercise"
+    class="exercise-image"
+  />
+
+  <h2 class="subtitle">Argumentación:</h2>
+
+  <ol class="argument-list">
+    <li>Por lo que pude analizar no se esta implementando el <strong>trackBy</strong> en el *ngFor. Esto es importante por que angular destruye y recrea TODOS los elementos en cada cambio y esto fuerza el renderizado completo de la lista, lo que causa pérdida de estado de componentes hijos y esto reevalua todas las expresiones en listas grandes.</li>
+    <li>El input <strong>item</strong> no tiene tipado, deberia tener una interface de lo que recibe el componente en ese input.</li>
+    <li>
+      Si el item tiene muchos elementos, al ser un componente hijo se ejecutará
+      en cada ciclo de detección de cambios. Es importante usar el  <strong> lifecycle hooks  </strong> de angular <strong>ngOnChanges</strong> para detectar cambios de entrada sin recalcular toda la lista.
+    </li>
+    <li>
+      El <strong>console.log()</strong> reprensta una funcion que tiene en su escructura calculos costosos y se ejecuta muchas veces, esto puede generar memory leaks y retención de memoria.
+    <li>
+     por eso no deberiamos usar funciones en plantilla si tienen cálculos costosos es mejor usar un pipe o directivas que ayudan a que nuestra aplicacion sea mas rapida,  ya que Angular no sabe si el resultado de la funcion que implementemos ha cambiado, así que la ejecuta siempre y con los pipes Angular puede identificar  si los datos cambiaron.
+    </li>
+
+    <li>
+     Importante manipular la estragia de cambios de Angular usar ChangeDetectionStrategy.OnPush en componentes que no tengan logica de nogocio y son presentacionales, Implementar tecnicas de memoization si es necesario.
+    </li>
+  </ol>
+</section>

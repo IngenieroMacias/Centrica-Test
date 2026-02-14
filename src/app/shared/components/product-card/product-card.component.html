@@ -1,0 +1,40 @@
+<div class="product-card" [@productCardAnimation]="product.id" [attr.data-product-id]="product.id">
+  <div class="product-badge" *ngIf="product.originalPrice && product.price">
+  <span class="badge-text">{{ product.originalPrice | discount: 1}}%</span>
+</div>
+
+  <div class="product-image-container" (click)="openProductModal(product)">
+    <img
+      [src]="product.imageUrl"
+      [alt]="product.name"
+      class="product-image"
+      (error)="onImageError($event)"
+    />
+  </div>
+
+  <div class="product-info">
+    <h3 class="product-name">{{ product.name }}</h3>
+
+    <div class="product-description">
+      <p>{{ product.description }}</p>
+    </div>
+
+    <div class="product-rating">
+      <mat-icon *ngFor="let star of range" [class.active]="star <= product.rating">
+        {{ star <= product.rating ? 'star' : 'star_border' }}
+      </mat-icon>
+      <span class="rating-value">{{ product.rating }}</span>
+    </div>
+
+    <div class="product-price-section">
+      <div class="price-container">
+        <span class="current-price"> ${{ product.originalPrice }}</span>
+      </div>
+      <br>
+      <button mat-raised-button color="primary" (click)="onAddToCart()" class="add-to-cart-btn">
+        <mat-icon>add_shopping_cart</mat-icon>
+        <span class="btn-text">Add to Cart</span>
+      </button>
+    </div>
+  </div>
+</div>

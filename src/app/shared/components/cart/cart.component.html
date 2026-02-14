@@ -1,0 +1,268 @@
+<div class="cart-container">
+  <ng-container *ngIf="isLoading(); else contentTemplate">
+    <div class="header-section skeleton-loading">
+      <div class="header-content">
+        <div class="header-icon skeleton">
+          <div class="icon-wrapper">
+            <app-skeleton type="circle" size="lg" width="60px" height="60px"></app-skeleton>
+          </div>
+        </div>
+        <app-skeleton type="text" size="xl" width="200px" height="32px"></app-skeleton>
+        <app-skeleton type="text" size="md" width="300px" height="20px"></app-skeleton>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <aside class="cart-sidebar skeleton-loading">
+        <div class="sidebar-card">
+          <div class="sidebar-header skeleton">
+            <app-skeleton type="text" size="lg" width="180px" height="28px"></app-skeleton>
+          </div>
+
+          <div class="summary-stats">
+            <div class="stat-item skeleton">
+              <app-skeleton type="circle" size="sm" width="32px" height="32px"></app-skeleton>
+              <div class="stat-info">
+                <app-skeleton type="text" size="sm" width="120px" height="16px"></app-skeleton>
+                <app-skeleton type="text" size="sm" width="60px" height="18px"></app-skeleton>
+              </div>
+            </div>
+
+            <div class="stat-item skeleton">
+              <app-skeleton type="circle" size="sm" width="32px" height="32px"></app-skeleton>
+              <div class="stat-info">
+                <app-skeleton type="text" size="sm" width="80px" height="16px"></app-skeleton>
+                <app-skeleton type="text" size="sm" width="100px" height="18px"></app-skeleton>
+              </div>
+            </div>
+
+            <div class="stat-item skeleton">
+              <app-skeleton type="circle" size="sm" width="32px" height="32px"></app-skeleton>
+              <div class="stat-info">
+                <app-skeleton type="text" size="sm" width="80px" height="16px"></app-skeleton>
+                <app-skeleton type="text" size="sm" width="60px" height="18px"></app-skeleton>
+              </div>
+            </div>
+
+            <div class="stat-divider skeleton"></div>
+
+            <div class="stat-item total skeleton">
+              <app-skeleton type="circle" size="sm" width="32px" height="32px"></app-skeleton>
+              <div class="stat-info">
+                <app-skeleton type="text" size="sm" width="120px" height="16px"></app-skeleton>
+                <app-skeleton type="text" size="lg" width="120px" height="24px"></app-skeleton>
+              </div>
+            </div>
+          </div>
+
+          <app-skeleton type="button" size="lg" width="100%" height="48px"></app-skeleton>
+        </div>
+      </aside>
+
+      <main class="content-main">
+        <section class="cart-section skeleton-loading">
+          <div class="section-header skeleton">
+            <app-skeleton type="text" size="lg" width="180px" height="28px"></app-skeleton>
+            <app-skeleton type="text" size="sm" width="60px" height="24px"></app-skeleton>
+          </div>
+
+          <div class="cart-content">
+            <div class="cart-items-list">
+              <div class="cart-item-card skeleton" *ngFor="let i of skeletonCartItems; trackBy: trackByIndex">
+                <div class="item-image skeleton">
+                  <app-skeleton type="image" width="100%" height="120px"></app-skeleton>
+                </div>
+
+                <div class="item-details skeleton">
+                  <app-skeleton type="text" size="md" width="150px" height="20px"></app-skeleton>
+                  <div class="item-price-info">
+                    <app-skeleton type="text" size="sm" width="80px" height="16px"></app-skeleton>
+                    <app-skeleton type="text" size="sm" width="40px" height="20px"></app-skeleton>
+                  </div>
+                </div>
+
+                <div class="item-actions skeleton">
+                  <app-skeleton type="circle" size="sm" width="40px" height="40px"></app-skeleton>
+                </div>
+              </div>
+            </div>
+
+            <div class="cart-footer skeleton">
+              <app-skeleton type="button" size="md" width="140px" height="36px"></app-skeleton>
+            </div>
+          </div>
+        </section>
+
+        <section class="products-section skeleton-loading">
+          <div class="section-header skeleton">
+            <app-skeleton type="text" size="lg" width="180px" height="28px"></app-skeleton>
+            <app-skeleton type="text" size="sm" width="100px" height="16px"></app-skeleton>
+          </div>
+
+          <div class="products-grid skeleton">
+            <div class="product-card skeleton" *ngFor="let i of skeletonArray; trackBy: trackByIndex">
+              <div class="product-image skeleton">
+                <app-skeleton type="image" width="100%" height="200px"></app-skeleton>
+              </div>
+              <div class="product-info skeleton">
+                <app-skeleton type="text" size="md" width="150px" height="20px"></app-skeleton>
+                <app-skeleton type="text" size="sm" width="100px" height="16px"></app-skeleton>
+                <app-skeleton type="text" size="xs" width="80px" height="14px"></app-skeleton>
+              </div>
+              <div class="product-actions skeleton">
+                <app-skeleton type="button" size="sm" width="120px" height="36px"></app-skeleton>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </ng-container>
+
+  <ng-template #contentTemplate>
+    <div class="header-section"></div>
+
+    <div class="main-content">
+      <aside class="cart-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-header">
+            <h3 class="sidebar-title">
+              <span class="material-symbols-outlined"> receipt </span>
+              Order Summary
+            </h3>
+          </div>
+
+          <div class="summary-stats">
+            <div class="stat-item">
+              <span class="material-symbols-outlined stat-icon"> box </span>
+              <div class="stat-info">
+                <span class="stat-label">Total Items</span>
+                <span class="stat-value">{{ cartService.totalCount() }}</span>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <span class="material-symbols-outlined stat-icon"> attach_money </span>
+              <div class="stat-info">
+                <span class="stat-label">Subtotal</span>
+                <span class="stat-value price-value">${{ cartService.totalPrice() }}</span>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <span class="material-symbols-outlined stat-icon"> delivery_truck_speed </span>
+              <div class="stat-info">
+                <span class="stat-label">Shipping</span>
+                <span class="stat-value">Free</span>
+              </div>
+            </div>
+
+            <br>
+            <div class="stat-item total">
+              <span class="material-symbols-outlined stat-icon"> credit_card </span>
+              <div class="stat-info">
+                <span class="stat-label">Total Amount Payable</span>
+                <span class="stat-value total-price">${{ cartService.totalPrice() }}</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="checkout-btn" [disabled]="cartService.totalCount() === 0">
+            <span class="material-symbols-outlined btn-icon"> payment_arrow_down </span>
+            <span class="btn-text">Proceed to Payment</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="content-main">
+        <section class="cart-section">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="material-symbols-outlined icon"> local_mall </span>
+              Shopping Cart
+            </h2>
+            <span class="item-count-badge">{{ cartService.totalCount() }}</span>
+          </div>
+
+          <div class="cart-content" *ngIf="cartService.cartItems().length > 0">
+            <div class="cart-items-list">
+              <div class="cart-item-card" *ngFor="let item of cartService.cartItems(); trackBy: trackByIndex ">
+                <div class="item-image">
+                  <img [src]="getProductImage(item.id)" [alt]="item.name" />
+                </div>
+
+                <div class="item-details">
+                  <h4 class="item-name">{{ item.name }}</h4>
+                  <div class="item-price-info">
+                    <span class="current-price">${{ item.price }}</span>
+                    <span class="quantity-badge">x{{ item.quantity }}</span>
+                  </div>
+                </div>
+
+                <div class="item-actions">
+                  <button
+                    (click)="removeItem(item.id)"
+                    class="action-btn remove-btn"
+                    title="Eliminar del carrito"
+                  >
+                    <span class="material-symbols-outlined">delete</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="cart-footer">
+              <button
+                (click)="clearCart()"
+                class="clear-cart-btn"
+                [class.disabled]="cartService.totalCount() === 0"
+              >
+                <span class="material-symbols-outlined btn-icon"> delete_sweep </span>
+                Clear Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="empty-cart" *ngIf="cartService.cartItems().length === 0">
+            <div class="empty-state">
+              <img
+                src="assets/icons/empty-cart.png"
+                style="width: 100px; height: 100px"
+                alt=""
+                srcset=""
+              />
+              <h3 class="empty-title">Your cart is empty</h3>
+              <p class="empty-message">Add some products to start your purchase!</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="products-section">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="material-symbols-outlined icon"> stars </span>
+              Featured Products
+            </h2>
+            <span class="product-count">{{ products.length }} products</span>
+          </div>
+
+          <div class="products-grid">
+            <app-product-card
+              *ngFor="let product of products; trackBy: trackByIndex"
+              [product]="product"
+              (addToCart)="addProduct($event)"
+              (imageError)="handleImageError($event)"
+            ></app-product-card>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <button class="floating-cart-btn" (click)="scrollToCart()" *ngIf="cartService.totalCount() > 0">
+      <span class="material-symbols-outlined cart-icon"> garden_cart </span>
+      <span class="cart-count">{{ cartService.totalCount() }}</span>
+      <span class="cart-total">${{ cartService.totalPrice() }}</span>
+    </button>
+  </ng-template>
+</div>
